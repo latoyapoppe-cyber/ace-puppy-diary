@@ -1,0 +1,9 @@
+{
+  "name": "ACE – My Puppy Diary",
+  "short_name": "ACE Diary",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5effb",
+  "theme_color": "#8b68d5",
+  "icons": []
+}
