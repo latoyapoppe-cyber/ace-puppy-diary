@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8b68d5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ACE Diary">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ACE – My Puppy Diary</title>
+<style>
+:root{--purple:#8b68d5;--deep:#493b5d;--muted:#806d82;--bg:#f5effb;--line:#e8dff0;--white:#fff;--pink:#f9e6ef;--blue:#dfeffa;--mint:#def1e9;--yellow:#fff0d1;--peach:#fae8da;--lav:#e9e1f7}
+*{box-sizing:border-box}body{margin:0;background:#eee8f4;color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 14px;background:var(--bg);border-radius:0 0 28px 28px}.eyebrow{font-size:11px;letter-spacing:1.2px;font-weight:800;color:var(--purple)}h1{font-family:Georgia,serif;font-size:30px;margin:5px 0}h2{font-family:Georgia,serif;font-size:21px;margin:8px 0}h3{font-size:16px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px}.hero{display:flex;justify-content:space-between;align-items:center}.avatar{width:64px;height:64px;border-radius:22px;background:#e8dcf7;display:grid;place-items:center;font-size:36px}.wrap{padding:14px;max-width:680px;margin:auto}.panel{background:var(--white);border-radius:22px;padding:15px;margin:12px 0;box-shadow:0 3px 14px #4c32600c}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#e9e0f7;border-radius:17px;padding:12px}.stat b{display:block;font:bold 23px Georgia}.stat span{font-size:11px;color:var(--muted)}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{border:0;border-radius:18px;padding:15px 8px;color:var(--deep);font-size:14px;font-weight:700;min-height:82px}.action span{display:block;font-size:26px;margin-bottom:5px}.peach{background:var(--peach)}.blue{background:var(--blue)}.mint{background:var(--mint)}.pink{background:var(--pink)}.lav{background:var(--lav)}.yellow{background:var(--yellow)}button{cursor:pointer;font:inherit}.primary{border:0;border-radius:14px;background:var(--purple);color:white;padding:12px 16px;font-weight:700}.secondary{border:1px solid var(--line);border-radius:14px;background:white;color:var(--deep);padding:10px 13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.reminder{background:#f0e9fb;border-radius:18px;padding:14px}.time{font:bold 27px Georgia;color:#7255a0}.muted{color:var(--muted);font-size:12px}.event{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1edf4}.event:last-child{border:0}.emoji{font-size:22px;width:32px;text-align:center}.event small{display:block;color:var(--muted);margin-top:3px}.delete-btn{border:1px solid var(--line);border-radius:10px;background:white;padding:7px 9px;font-size:17px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #3e285010;z-index:5}.tab{border:0;background:none;color:#93869c;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:52px}.tab strong{font-size:21px}.tab.active{color:var(--purple);font-weight:800}.page{display:none}.page.active{display:block}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin:5px 0 12px;font-size:16px;background:#fff;color:var(--deep)}label{font-size:12px;font-weight:700;color:var(--muted)}.foodgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.food{border-radius:16px;padding:12px;background:#f8f5fb}.tag{display:inline-block;font-size:10px;border-radius:99px;padding:4px 8px;background:#e1f2e7;color:#28734b;margin-top:5px}.danger{background:#fff0ed;color:#a33c32}.recipe{border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}.chart{width:100%;height:180px}.bar{height:8px;background:#eee8f4;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#a98cde;border-radius:10px}.empty{padding:18px;text-align:center;color:#95889d;font-size:13px}.tiny{font-size:11px;color:var(--muted)}.inline{display:flex;gap:8px;align-items:center}.inline>*{flex:1}
+</style>
+</head>
+<body>
+<header><div class="hero"><div><div class="eyebrow">MY LITTLE PUPPY DIARY</div><h1>Hallo, ACE! 🐶</h1><div class="sub" id="todayText"></div></div><div class="avatar">🐾</div></div></header>
+<main class="wrap">
+<section class="page active" id="home">
+ <div class="stats"><div class="stat"><b id="countToday">0</b><span>activiteiten vandaag</span></div><div class="stat"><b id="lastWeight">—</b><span>laatste gewicht</span></div><div class="stat"><b id="sleepToday">0u</b><span>slaap vandaag</span></div></div>
+ <div class="panel"><h2>Wat heeft ACE gedaan?</h2><p class="sub">Tik één keer om iets te registreren.</p><div class="actions">
+ <button class="action peach" onclick="log('🍗','Gegeten','meal')"><span>🍗</span>Gegeten</button>
+ <button class="action blue" onclick="log('💧','Gedronken')"><span>💧</span>Gedronken</button>
+ <button class="action mint" onclick="log('💦','Geplast')"><span>💦</span>Geplast</button>
+ <button class="action yellow" onclick="log('💩','Gepoept')"><span>💩</span>Gepoept</button>
+ <button class="action lav" onclick="startSleep()"><span>😴</span>Slapen</button>
+ <button class="action blue" onclick="wakeUp()"><span>☀️</span>Wakker geworden</button>
+ <button class="action pink" onclick="log('🐾','Gewandeld')"><span>🐾</span>Gewandeld</button>
+ <button class="action mint" onclick="log('🎓','Training')"><span>🎓</span>Training</button>
+ </div><p class="tiny" id="sleepStatus"></p></div>
+ <div class="panel reminder"><div class="row"><h3>⏰ Volgende plasronde</h3><span class="tag">Reminder</span></div><div class="time" id="reminderTime">Nog geen reminder</div><p class="sub" id="reminderReason">Registreer een maaltijd of wakker-moment.</p><button class="primary" onclick="log('💦','Geplast')">ACE is buiten geweest</button> <button class="secondary" onclick="clearReminder()">Wis reminder</button></div>
+ <div class="panel"><div class="row"><h2>Activiteiten vandaag</h2><span class="tiny" id="todayCount"></span></div><div id="timeline"></div></div>
+</section>
+<section class="page" id="food">
+ <div class="panel"><h2>🥕 Food Library</h2><p class="sub">Ingrediënten om te herkennen en veilig te gebruiken als passende snack of onderdeel van een deskundig samengesteld recept.</p><div class="foodgrid" id="foodList"></div></div>
+ <div class="panel"><h3>⛔ Niet geven</h3><p class="sub">Chocolade, druiven/rozijnen, ui, knoflook, xylitol, alcohol, cafeïne en macadamianoten. Bij mogelijke inname: bel direct de dierenarts.</p></div>
+ <div class="panel"><h2>🍽️ Favoriete recepten</h2><p class="sub">Bewaar je eigen ideeën en recepten.</p><label>Naam van recept</label><input class="field" id="recipeName" placeholder="Bijv. ACE's kip-snack"><label>Ingrediënten</label><textarea class="field" id="recipeIngredients" rows="3" placeholder="Ingrediënten en hoeveelheden"></textarea><label>Notities / bereidingswijze</label><textarea class="field" id="recipeNotes" rows="2" placeholder="Bereiding, porties, bron..."></textarea><button class="primary" onclick="addRecipe()">♡ Recept opslaan</button><div id="recipes"></div></div>
+ <p class="tiny">Let op: de ingrediëntenlijst is geen voedingsadvies of compleet puppyrecept. Een pup in de groei heeft een exact uitgebalanceerde hoofdvoeding nodig. Laat een volledig zelfgekookt recept inclusief supplementen door een veterinair voedingsdeskundige berekenen.</p>
+</section>
+<section class="page" id="weight">
+ <div class="panel"><h2>⚖️ My Growth Journey</h2><p class="sub">Volg ACE's gewicht door de tijd.</p><label>Gewicht (kg)</label><input class="field" type="number" step="0.01" min="0" id="weightInput" placeholder="Bijv. 3,45"><label>Datum</label><input class="field" type="date" id="weightDate"><button class="primary" onclick="addWeight()">+ Gewicht opslaan</button><div id="weightChart"></div><div id="weightHistory"></div></div>
+ <div class="panel"><h3>Groei in perspectief</h3><p class="sub">Weeg ACE bij voorkeur steeds op hetzelfde moment en dezelfde weegschaal. Kijk naar de trend en lichaamsconditie; één losse meting zegt weinig.</p></div>
+</section>
+<section class="page" id="week">
+ <div class="panel"><h2>📅 Weekoverzicht</h2><p class="sub">Activiteiten van de afgelopen zeven dagen.</p><div id="weekSummary"></div></div>
+ <div class="panel"><h2>😴 Slaapstatistieken</h2><p class="sub">Op basis van geregistreerde slaap- en waakmomenten.</p><div id="sleepStats"></div></div>
+</section>
+<section class="page" id="settings">
+ <div class="panel"><h2>⚙️ Herinneringen</h2><p class="sub">Na eten: 30 minuten. Na wakker worden: meteen naar buiten.</p><button class="primary" onclick="enableNotifications()">Meldingen toestaan</button><p class="tiny" id="notificationStatus">Meldingen zijn optioneel. De in-app timer werkt zolang de app geopend blijft.</p></div>
+ <div class="panel"><h3>Gegevens</h3><p class="sub">Je gegevens worden lokaal in deze browser op dit apparaat bewaard. Verwijder de websitegegevens niet als je je registraties wilt behouden.</p><button class="secondary" onclick="exportData()">Exporteer mijn gegevens</button> <button class="secondary" onclick="resetData()">Wis alle gegevens</button></div>
+ <div class="panel"><h3>Belangrijk over reminders</h3><p class="sub">Deze versie toont herinneringen in de app en kan een melding proberen zolang de app actief is. Betrouwbare geplande meldingen wanneer Safari/iOS de app volledig afsluit vereisen aanvullende push-infrastructuur; dat is niet inbegrepen in een volledig lokale webapp.</p></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="tab active" data-tab="home"><strong>🏠</strong>Vandaag</button><button class="tab" data-tab="food"><strong>🥕</strong>Voeding</button><button class="tab" data-tab="weight"><strong>⚖️</strong>Gewicht</button><button class="tab" data-tab="week"><strong>📊</strong>Overzicht</button><button class="tab" data-tab="settings"><strong>⚙️</strong>Meer</button>
+</nav>
+<script>
+const KEY='ace-puppy-diary-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"events":[],"weights":[],"recipes":[],"reminder":null,"sleepStart":null}');
+let reminderTimer=null;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const today=()=>new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+const time=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const sameDay=t=>new Date(t).toDateString()===new Date().toDateString();
+document.getElementById('todayText').textContent=today();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');render()}));
+function setReminder(ms,reason){data.reminder={at:ms,reason};save();scheduleReminder();render()}
+function clearReminder(){data.reminder=null;save();render()}
+function scheduleReminder(){if(reminderTimer)clearTimeout(reminderTimer);if(!data.reminder)return;let delay=data.reminder.at-Date.now();if(delay<=0){notifyReminder();return}if(delay<2147480000)reminderTimer=setTimeout(notifyReminder,delay)}
+function notifyReminder(){if(!data.reminder)return;document.getElementById('reminderTime').textContent='NU! 🐾';document.getElementById('reminderReason').textContent=data.reminder.reason+' — tijd om naar buiten te gaan.';if('Notification'in window&&Notification.permission==='granted'){try{new Notification('ACE mag naar buiten 🐾',{body:data.reminder.reason})}catch(e){}}}
+function log(emoji,type,kind){let ev={emoji,type,at:Date.now()};data.events.unshift(ev);if(kind==='meal')setReminder(Date.now()+30*60000,'30 minuten na het eten');else{save();render()}}
+function startSleep(){if(data.sleepStart){alert('ACE staat al als slapend geregistreerd.');return}data.sleepStart=Date.now();data.events.unshift({emoji:'😴',type:'Slapen',at:Date.now()});save();render()}
+function wakeUp(){if(!data.sleepStart){data.events.unshift({emoji:'☀️',type:'Wakker geworden',at:Date.now()});save();setReminder(Date.now(),'ACE is wakker geworden');return}let start=data.sleepStart;data.events.unshift({emoji:'☀️',type:'Wakker geworden',at:Date.now(),duration:Date.now()-start});data.sleepStart=null;setReminder(Date.now(),'ACE is wakker geworden')}
+function deleteEvent(at,type){if(!confirm('Wil je deze activiteit verwijderen?'))return;let index=data.events.findIndex(e=>e.at===at&&e.type===type);if(index>-1)data.events.splice(index,1);save();render()}
+function addWeight(){let w=Number(document.getElementById('weightInput').value),d=document.getElementById('weightDate').value;if(!(w>0)||!d)return alert('Vul een geldig gewicht en datum in.');data.weights.push({w,d});data.weights.sort((a,b)=>a.d.localeCompare(b.d));save();document.getElementById('weightInput').value='';render()}
+function addRecipe(){let n=document.getElementById('recipeName').value.trim(),i=document.getElementById('recipeIngredients').value.trim(),notes=document.getElementById('recipeNotes').value.trim();if(!n||!i)return alert('Vul minimaal een naam en ingrediënten in.');data.recipes.unshift({n,i,notes});save();['recipeName','recipeIngredients','recipeNotes'].forEach(id=>document.getElementById(id).value='');render()}
+function enableNotifications(){if(!('Notification'in window)){alert('Meldingen worden niet ondersteund in deze browser.');return}Notification.requestPermission().then(p=>{document.getElementById('notificationStatus').textContent=p==='granted'?'Meldingen toegestaan. Let op: geplande meldingen zijn niet gegarandeerd als de app gesloten is.':'Meldingen niet toegestaan.'})}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ace-puppy-diary-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Weet je zeker dat je alle ACE-gegevens wilt wissen?')){localStorage.removeItem(KEY);data={events:[],weights:[],recipes:[],reminder:null,sleepStart:null};render()}}
+const foods=[['🍗','Kip','Gaar, zonder bot of kruiden'],['🥕','Wortel','Rauw in veilige stukjes of gaar'],['🎃','Pompoen','Gaar, naturel'],['🫐','Blauwe bessen','Klein beetje, snack'],['🐟','Zalm','Volledig gaar, zonder graten'],['🥚','Ei','Volledig gaar'],['🥒','Komkommer','Klein beetje'],['🍠','Zoete aardappel','Gaar, zonder schil/kruiden'],['🍎','Appel','Zonder klokhuis en pitten'],['🍚','Rijst','Gaar, naturel']];
+function render(){let ev=data.events.filter(e=>sameDay(e.at));document.getElementById('countToday').textContent=ev.length;document.getElementById('todayCount').textContent=ev.length+' registraties';document.getElementById('timeline').innerHTML=ev.length?ev.map(e=>`<div class="event"><div class="emoji">${e.emoji}</div><div style="flex:1">${escapeHtml(e.type)}<small>${time(e.at)}${e.duration?' · '+Math.round(e.duration/60000)+' min slaap':''}</small></div><button class="delete-btn" onclick="deleteEvent(${e.at},'${String(e.type).replace(/'/g,"\\'")}')" aria-label="Verwijderen">🗑️</button></div>`).join(''):'<div class="empty">Nog niets geregistreerd. Voeg hierboven je eerste activiteit toe 💜</div>';
+let last=data.weights.at(-1);document.getElementById('lastWeight').textContent=last?last.w.toFixed(2)+' kg':'—';
+let sleep=ev.filter(e=>e.duration).reduce((s,e)=>s+e.duration,0)+(data.sleepStart?Date.now()-data.sleepStart:0);document.getElementById('sleepToday').textContent=(sleep/3600000).toFixed(1)+'u';
+document.getElementById('sleepStatus').textContent=data.sleepStart?'😴 Slaap loopt sinds '+time(data.sleepStart)+'.':'ACE staat momenteel niet als slapend geregistreerd.';
+if(data.reminder){let due=data.reminder.at;document.getElementById('reminderTime').textContent=due<=Date.now()?'NU! 🐾':time(due);document.getElementById('reminderReason').textContent=data.reminder.reason}else{document.getElementById('reminderTime').textContent='Nog geen reminder';document.getElementById('reminderReason').textContent='Registreer een maaltijd of wakker-moment.'}
+document.getElementById('foodList').innerHTML=foods.map(f=>`<div class="food"><div style="font-size:24px">${f[0]}</div><b>${f[1]}</b><div class="tiny">${f[2]}</div><span class="tag">Geschikt indien passend</span></div>`).join('');
+document.getElementById('recipes').innerHTML=data.recipes.length?data.recipes.map(r=>`<div class="recipe"><b>♡ ${escapeHtml(r.n)}</b><p class="sub">${escapeHtml(r.i)}</p><p class="tiny">${escapeHtml(r.notes||'')}</p></div>`).join(''):'<div class="empty">Je opgeslagen recepten verschijnen hier.</div>';
+document.getElementById('weightDate').value ||= new Date().toISOString().slice(0,10);
+document.getElementById('weightHistory').innerHTML=data.weights.slice().reverse().map(w=>`<div class="event"><div>⚖️</div><div>${w.d}<small>${w.w.toFixed(2)} kg</small></div></div>`).join('');
+drawChart();drawWeek();scheduleReminder();}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawChart(){let a=data.weights;if(!a.length){document.getElementById('weightChart').innerHTML='<div class="empty">Voeg je eerste weging toe om de groeigrafiek te zien.</div>';return}let vals=a.map(x=>x.w),min=Math.min(...vals)-.2,max=Math.max(...vals)+.2,range=max-min||1,pts=vals.map((v,i)=>`${20+i*260/Math.max(1,vals.length-1)},${145-(v-min)/range*115}`).join(' ');document.getElementById('weightChart').innerHTML=`<svg class="chart" viewBox="0 0 300 170" role="img" aria-label="Groeigrafiek"><line x1="15" y1="148" x2="285" y2="148" stroke="#e8dff0"/><polyline points="${pts}" fill="none" stroke="#9878d3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.split(' ').map(p=>{let [x,y]=p.split(',');return `<circle cx="${x}" cy="${y}" r="4" fill="#9878d3"/>`}).join('')}</svg>`}
+function drawWeek(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let es=data.events.filter(e=>new Date(e.at).toDateString()===d.toDateString());days.push({label:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric'}),n:es.length,s:es.filter(e=>e.duration).reduce((a,e)=>a+e.duration,0)})}document.getElementById('weekSummary').innerHTML=days.map(d=>`<div style="margin:12px 0"><div class="row"><b>${d.label}</b><span class="tiny">${d.n} activiteiten</span></div><div class="bar"><i style="width:${Math.min(100,d.n*10)}%"></i></div></div>`).join('');let total=days.reduce((a,d)=>a+d.s,0)+(data.sleepStart?Date.now()-data.sleepStart:0);document.getElementById('sleepStats').innerHTML=`<h2>${(total/3600000).toFixed(1)} uur</h2><p class="sub">Geregistreerde slaap in de afgelopen 7 dagen. Start en stop slaap via de Vandaag-knoppen.</p>`}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
